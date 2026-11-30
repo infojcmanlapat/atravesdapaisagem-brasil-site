@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada | Através da Paisagem Brasil</title>
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+</head>
+<body style="display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px;background:#082a21;color:#fff">
+<main>
+  <h1 style="font:400 56px/1 Yellowtail,cursive;margin:0">Página não encontrada</h1>
+  <p style="margin:16px 0 24px">Este caminho não existe neste site.</p>
+  <a id="home-link" href="./" style="display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border:3px solid #fcbc02;border-radius:10px;font:700 14px/1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase">Voltar ao início</a>
+</main>
+<script>
+(function(){
+  var host=location.hostname;
+  var segs=location.pathname.split('/').filter(Boolean);
+  var a=document.getElementById('home-link');
+  if(!a) return;
+  if(/\.github\.io$/.test(host) && segs[0]) a.setAttribute('href','/'+segs[0]+'/');
+  else a.setAttribute('href','/');
+})();
+</script>
+</body>
+</html>
