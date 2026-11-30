@@ -52,6 +52,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cats{font:600 9.5px/1.35 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.6);margin:4px 8px 14px;max-width:100%}
 .cats i{font-style:normal;margin:0 .3em;font-size:.85em;vertical-align:middle;color:#fff}
 .wave{display:block;width:min(92%,340px);margin:0 auto;border:0;background:transparent;padding:0;cursor:pointer;font:inherit;color:inherit;-webkit-appearance:none;appearance:none;line-height:0}
+.wave-art{position:relative;display:block;width:100%;line-height:0}
+.wave-art img{width:100%;height:auto;display:block;max-width:none}
+.play-face{position:absolute;left:44.385%;top:28.723%;width:10.695%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#06110e;opacity:0;pointer-events:none}
+.play-face::before,.play-face::after{content:"";position:absolute;top:29%;width:13%;height:42%;border-radius:1px;background:#fff}
+.play-face::before{left:32%}
+.play-face::after{right:32%}
+.wave.is-playing .play-face{opacity:1}
 
 .tiles{position:relative;background:var(--green);padding:0 0 8px}
 .tiles-bg{display:none}
@@ -142,7 +149,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   .jornada img{width:29.375rem;height:4.625rem;max-width:none}
   .cats{position:absolute;left:40.9375rem;top:34.25rem;width:28.125rem;margin:0;z-index:2;font:600 0.8125rem/1 var(--sans);letter-spacing:.16em;text-align:center;white-space:nowrap}
   .wave{position:absolute;left:10rem;top:28.875rem;width:23.375rem;margin:0;z-index:3}
-  .wave img{width:23.375rem;height:5.875rem;max-width:none}
+  .wave-art{width:23.375rem;height:5.875rem}
+  .wave-art img{width:23.375rem;height:5.875rem;max-width:none}
 
   .tiles{height:17.8125rem;position:relative}
   .tiles-bg{display:block;position:absolute;inset:0;z-index:0}

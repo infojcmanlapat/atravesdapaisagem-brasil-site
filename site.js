@@ -24,6 +24,7 @@
       var playingLabel='Pausar Em Bons Lençóis, de JCM Music';
       var pausedLabel='Ouvir Em Bons Lençóis, de JCM Music';
       function setState(on){
+        pill.classList.toggle('is-playing', on);
         pill.setAttribute('aria-pressed', on ? 'true' : 'false');
         pill.setAttribute('aria-label', on ? playingLabel : pausedLabel);
       }
