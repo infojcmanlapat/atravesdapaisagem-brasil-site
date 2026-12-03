@@ -10,7 +10,7 @@
     {
       "phase": "Fase 3",
       "year": "2029",
-      "goal": "Imersão"
+      "goal": "Imersão no Brasil"
     },
     {
       "phase": "Fase 4",
@@ -63,7 +63,7 @@
     },
     {
       "n": 8,
-      "title": "Subjuntivo presente",
+      "title": "Presente do subjuntivo",
       "when": "Abr 2027",
       "state": "next"
     },
@@ -81,7 +81,7 @@
     },
     {
       "n": 11,
-      "title": "Subjuntivo imperfeito e condicional",
+      "title": "Imperfeito do subjuntivo e condicional",
       "when": "Jul 2027",
       "state": "next"
     },
@@ -93,7 +93,7 @@
     },
     {
       "n": 13,
-      "title": "Imersão em mídia",
+      "title": "Imersão na mídia brasileira",
       "when": "Set 2027",
       "state": "next"
     },

@@ -281,7 +281,7 @@ def page_index(entries, guides_data, ebooks, road, site):
 <ol class="road">
 %s</ol><div class="later">%s</div></section>
 <section class="sec" id="ebooks" aria-labelledby="s-eb"><h2 id="s-eb">E-books</h2>
-<p class="lead">Materiais gratuitos e à venda, em preparação. Ainda não há nada à venda.</p>
+<p class="lead">Materiais gratuitos e pagos em preparação. Por enquanto, nenhum está disponível.</p>
 <div class="cards">
 %s</div></section>
 <p class="notice">Este diário está em construção. Vídeos, downloads e e-books ainda não foram publicados.</p>
