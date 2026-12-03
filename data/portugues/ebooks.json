@@ -1,0 +1,59 @@
+{
+  "ebooks": [
+    {
+      "id": "armadilhas-espanhol-portugues",
+      "title": "Armadilhas Espanhol → Português",
+      "title_en": "Spanish → Portuguese Traps",
+      "kind": "free",
+      "description": "Folha de consulta com os deslizes mais comuns de quem fala espanhol e está aprendendo português brasileiro.",
+      "price": null,
+      "cover": null,
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "perfeito-em-uma-pagina",
+      "title": "Pretérito Perfeito em Uma Página",
+      "title_en": "Pretérito Perfeito in One Page",
+      "kind": "free",
+      "description": "Ideia: os irregulares do pretérito perfeito em três famílias, em uma só página.",
+      "price": null,
+      "cover": null,
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "caderno-passado",
+      "title": "Caderno de Exercícios: Tempos do Passado",
+      "title_en": "Brazilian Portuguese Past Tenses Workbook",
+      "kind": "paid",
+      "description": "Ideia: reunir os guias das Semanas 02–05 e as lições da Unidade 4, com exercícios e gabarito.",
+      "price": null,
+      "cover": null,
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "palavra-do-dia-viagem",
+      "title": "Palavra do Dia: Vocabulário de Viagem no Brasil",
+      "title_en": "Palavra do Dia: Travel Vocabulary for Brazil",
+      "kind": "paid",
+      "description": "Ideia: palavras do dia com frases de exemplo, focadas em viagem pelo Brasil.",
+      "price": null,
+      "cover": null,
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "meu-primeiro-ano",
+      "title": "Aprendendo Português Já Adulto: Meu Primeiro Ano",
+      "title_en": "Learning Portuguese as an Adult: My First Year",
+      "kind": "paid",
+      "description": "Ideia: este diário reunido em livro, quando houver entradas reais suficientes.",
+      "price": null,
+      "cover": null,
+      "link": "#",
+      "status": "soon"
+    }
+  ]
+}

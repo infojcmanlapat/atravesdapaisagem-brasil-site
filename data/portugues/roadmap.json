@@ -1,0 +1,125 @@
+{
+  "phase": "Fase 1 · uma unidade por mês · meta B1/B2 até o fim de 2027",
+  "daily": "45 minutos por dia",
+  "later": [
+    {
+      "phase": "Fase 2",
+      "year": "2028",
+      "goal": "Fluência avançada (C1)"
+    },
+    {
+      "phase": "Fase 3",
+      "year": "2029",
+      "goal": "Imersão"
+    },
+    {
+      "phase": "Fase 4",
+      "year": "2030",
+      "goal": "CELPE-Bras"
+    }
+  ],
+  "units": [
+    {
+      "n": 1,
+      "title": "Fonética, pronúncia e estrutura básica",
+      "when": "",
+      "state": "done"
+    },
+    {
+      "n": 2,
+      "title": "Tempos do presente e rotina diária",
+      "when": "Out 2026",
+      "state": "done"
+    },
+    {
+      "n": 3,
+      "title": "Pretérito perfeito, marcadores de tempo e irregulares",
+      "when": "Nov 2026",
+      "state": "past"
+    },
+    {
+      "n": 4,
+      "title": "Pretérito imperfeito × perfeito",
+      "when": "Dez 2026",
+      "state": "current"
+    },
+    {
+      "n": 5,
+      "title": "Futuro",
+      "when": "Jan 2027",
+      "state": "next"
+    },
+    {
+      "n": 6,
+      "title": "Imperativo",
+      "when": "Fev 2027",
+      "state": "next"
+    },
+    {
+      "n": 7,
+      "title": "Pronomes oblíquos",
+      "when": "Mar 2027",
+      "state": "next"
+    },
+    {
+      "n": 8,
+      "title": "Subjuntivo presente",
+      "when": "Abr 2027",
+      "state": "next"
+    },
+    {
+      "n": 9,
+      "title": "Preposições e contrações",
+      "when": "Mai 2027",
+      "state": "next"
+    },
+    {
+      "n": 10,
+      "title": "Comparações e orações relativas",
+      "when": "Jun 2027",
+      "state": "next"
+    },
+    {
+      "n": 11,
+      "title": "Subjuntivo imperfeito e condicional",
+      "when": "Jul 2027",
+      "state": "next"
+    },
+    {
+      "n": 12,
+      "title": "Pronomes relativos",
+      "when": "Ago 2027",
+      "state": "next"
+    },
+    {
+      "n": 13,
+      "title": "Imersão em mídia",
+      "when": "Set 2027",
+      "state": "next"
+    },
+    {
+      "n": 14,
+      "title": "Registro formal × informal",
+      "when": "Out 2027",
+      "state": "next"
+    },
+    {
+      "n": 15,
+      "title": "Domínio da narrativa",
+      "when": "Nov 2027",
+      "state": "next"
+    },
+    {
+      "n": 16,
+      "title": "Variações regionais e gírias",
+      "when": "Dez 2027",
+      "state": "next"
+    },
+    {
+      "n": 17,
+      "title": "Revisão e simulado B1",
+      "when": "Jan 2028",
+      "state": "next"
+    }
+  ]
+}

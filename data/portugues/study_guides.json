@@ -1,0 +1,68 @@
+{
+  "sections": [
+    "Resumo",
+    "Plano de 7 dias",
+    "Conteúdo de estudo",
+    "Exemplos",
+    "Exercícios",
+    "Gabarito",
+    "Palavra do Dia"
+  ],
+  "guides": [
+    {
+      "id": "semana-05",
+      "order": 1,
+      "title": "Semana 05 — Revisão do Pretérito Perfeito + Checkpoint",
+      "short": "Semana 05 · Checkpoint",
+      "period": "23–29 Nov 2026",
+      "unit": "Unidade 3",
+      "description": "Clínica de erros, os irregulares em três famílias, reflexivos, respostas curtas, opiniões, um quiz de 30 pontos e a rubrica do checkpoint de 10 pontos.",
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "semana-04",
+      "order": 2,
+      "title": "Semana 04 — Pretérito Perfeito (-ER, -IR, disse, pôde, quis, soube)",
+      "short": "Semana 04 · -ER e -IR",
+      "period": "16–22 Nov 2026",
+      "unit": "Unidade 3",
+      "description": "Terminações em -ER e -IR e os irregulares-chave, mais trouxe, pus, vi, vim e dei.",
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "semana-03",
+      "order": 3,
+      "title": "Semana 03 — Pretérito Perfeito (ser, ir, ter, fazer, estar)",
+      "short": "Semana 03 · Irregulares",
+      "period": "9–15 Nov 2026",
+      "unit": "Unidade 3",
+      "description": "Os primeiros irregulares do passado: fui, tive, fiz, estive.",
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "semana-02",
+      "order": 4,
+      "title": "Semana 02 — Pretérito Perfeito (-AR)",
+      "short": "Semana 02 · Verbos -AR",
+      "period": "3–9 Nov 2026",
+      "unit": "Unidade 3",
+      "description": "As terminações regulares do passado nos verbos em -AR.",
+      "link": "#",
+      "status": "soon"
+    },
+    {
+      "id": "semana-01",
+      "order": 5,
+      "title": "Semana 01 — Tempos do presente",
+      "short": "Semana 01 · Presente",
+      "period": "Out 2026",
+      "unit": "Unidade 2",
+      "description": "Dois guias em PDF sobre os tempos do presente e a rotina diária.",
+      "link": "#",
+      "status": "soon"
+    }
+  ]
+}
