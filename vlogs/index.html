@@ -1,0 +1,19 @@
+---
+layout: inner
+section: vlogs
+description: Vlogs da jornada de JC pelo Brasil, direto do canal Através da Paisagem no YouTube.
+---
+{%- assign items = site.vlogs | sort: 'date' | reverse -%}
+<section class="iwrap" aria-labelledby="s-v">
+  <div class="ihead">
+    <h2 id="s-v">A jornada em vídeo</h2>
+    <a class="ibtn" href="{{ site.data.site.social.youtube }}" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-yt"/></svg> Ver o canal no YouTube</a>
+  </div>
+  {% if items.size > 0 %}
+  <div class="tgrid">
+    {% for v in items %}{% include vcard.html v=v %}{% endfor %}
+  </div>
+  {% else %}
+  {% include empty.html section='vlogs' text='Os primeiros vídeos da jornada pelo Brasil vão aparecer aqui. Enquanto isso, inscreva-se no canal para não perder nenhum.' url=site.data.site.social.youtube label='Inscrever-se no canal' %}
+  {% endif %}
+</section>

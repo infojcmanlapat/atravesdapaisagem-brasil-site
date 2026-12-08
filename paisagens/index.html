@@ -1,0 +1,37 @@
+---
+layout: inner
+section: paisagens
+description: Fotos e destinos da jornada de JC pelo Brasil.
+---
+{%- assign items = site.paisagens | sort: 'date' | reverse -%}
+<section class="iwrap" aria-labelledby="s-p">
+  <div class="ihead">
+    <h2 id="s-p">Fotos e destinos</h2>
+    <a class="ibtn" href="{{ site.data.site.social.instagram }}" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-ig"/></svg> Mais no Instagram</a>
+  </div>
+  {% if items.size > 0 %}
+  <ul class="pgrid">
+    {% for p in items %}{% capture src %}{% include src.html v=p.photo %}{% endcapture %}{% if src != '' %}
+    <li class="tcard pcard">
+      <button type="button" class="tcard-a pcard-a" data-lb="{{ forloop.index0 }}" data-src="{{ src | escape }}" data-title="{{ p.title | escape }}" data-place="{{ p.place | escape }}" data-date="{% if p.date %}{% include date-long.html d=p.date %}{% endif %}" data-caption="{{ p.caption | escape }}" aria-label="Ampliar foto: {{ p.title | default: p.place | escape }}">
+        <span class="tcard-media"><img src="{{ src }}" alt="{{ p.alt | default: p.title | escape }}" loading="lazy"></span>
+        <span class="tcard-body">
+          {% if p.place %}<span class="tcard-k"><svg width="14" height="14" aria-hidden="true"><use href="#i-pin"/></svg>{{ p.place | escape }}</span>{% endif %}
+          {% if p.title %}<b class="tcard-t">{{ p.title | escape }}</b>{% endif %}
+          {% if p.date %}<span class="tcard-s">{% include date-long.html d=p.date %}</span>{% endif %}
+        </span>
+      </button>
+    </li>{% endif %}{% endfor %}
+  </ul>
+  {% else %}
+  {% include empty.html section='paisagens' text='As fotos e os destinos da jornada pelo Brasil vão aparecer aqui. Acompanhe também pelo Instagram.' url=site.data.site.social.instagram label='Seguir no Instagram' %}
+  {% endif %}
+</section>
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <div class="lb-in">
+    <figure class="lb-fig"><img class="lb-img" src="" alt=""><figcaption class="lb-cap"><span class="lb-k"></span><b class="lb-t"></b><span class="lb-d"></span><span class="lb-c"></span></figcaption></figure>
+    <button class="lb-x" type="button" aria-label="Fechar"><svg width="26" height="26" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <button class="lb-prev" type="button" aria-label="Foto anterior"><svg width="30" height="30" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <button class="lb-next" type="button" aria-label="Próxima foto"><svg width="30" height="30" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+</dialog>

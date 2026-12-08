@@ -1,0 +1,47 @@
+# Através da Paisagem Brasil — built by GitHub Pages (Jekyll) on every push to main.
+# Content lives in the _vlogs, _portugues, _paisagens, _loja and _musica folders
+# (edited with Pages CMS, see .pages.yml). Uploaded images go to /media/.
+title: Através da Paisagem Brasil
+url: https://brasil.jcmsite.com
+baseurl: ""
+lang: pt-BR
+timezone: Asia/Manila
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: false
+
+collections:
+  vlogs:
+    output: true
+    permalink: /vlogs/:name/
+  portugues:
+    output: true
+    permalink: /portugues/:name/
+  paisagens:
+    output: false
+  loja:
+    output: false
+  musica:
+    output: false
+
+defaults:
+  - scope: { path: "", type: vlogs }
+    values: { layout: vlog, section: vlogs }
+  - scope: { path: "", type: portugues }
+    values: { layout: portugues-entry, section: portugues }
+
+# Show entries even when their date is today or in the future (time zones).
+future: true
+
+include:
+  - _headers
+exclude:
+  - README.md
+  - CMS-GUIDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - tools

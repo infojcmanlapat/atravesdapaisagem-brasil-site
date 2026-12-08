@@ -1,0 +1,10 @@
+{%- comment -%} Returns the 11-character YouTube ID from a full URL or a bare ID. Usage: {% capture id %}{% include yt-id.html v=page.youtube %}{% endcapture %} {%- endcomment -%}
+{%- assign y = include.v | default: '' | strip -%}
+{%- if y contains 'youtu.be/' -%}{%- assign y = y | split: 'youtu.be/' | last -%}
+{%- elsif y contains '/shorts/' -%}{%- assign y = y | split: '/shorts/' | last -%}
+{%- elsif y contains '/embed/' -%}{%- assign y = y | split: '/embed/' | last -%}
+{%- elsif y contains '/live/' -%}{%- assign y = y | split: '/live/' | last -%}
+{%- elsif y contains 'v=' -%}{%- assign y = y | split: 'v=' | last -%}
+{%- endif -%}
+{%- assign y = y | split: '?' | first | split: '&' | first | split: '#' | first | split: '/' | first | strip -%}
+{{- y -}}

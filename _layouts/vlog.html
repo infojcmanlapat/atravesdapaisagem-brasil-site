@@ -1,0 +1,27 @@
+---
+layout: inner
+---
+{%- capture id %}{% include yt-id.html v=page.youtube %}{% endcapture -%}
+<article class="iwrap vpost" aria-labelledby="vpost-t">
+  <p class="iback"><a href="/vlogs/">← Todos os vídeos</a></p>
+  <h1 class="vpost-t" id="vpost-t">{{ page.title | escape }}</h1>
+  {% if page.date %}<p class="vpost-d"><svg width="18" height="18" aria-hidden="true"><use href="#i-cal2"/></svg><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date-long.html d=page.date %}</time></p>{% endif %}
+  {% if id != '' %}
+  <div class="yt" data-yt="{{ id }}" data-title="{{ page.title | escape }}">
+    <img src="https://i.ytimg.com/vi/{{ id }}/hqdefault.jpg" width="480" height="360" alt="">
+    <button class="yt-play" type="button" aria-label="Reproduzir vídeo: {{ page.title | escape }}"><svg width="30" height="30" aria-hidden="true"><use href="#i-play"/></svg></button>
+    <noscript><a class="yt-ns" href="https://www.youtube.com/watch?v={{ id }}">Assistir no YouTube</a></noscript>
+  </div>
+  {% endif %}
+  {% if page.description %}<p class="vpost-desc">{{ page.description | escape }}</p>{% endif %}
+  {% assign body = content | strip %}{% if body != '' %}<div class="prose">{{ content }}</div>{% endif %}
+  <p class="ibtns">
+    {% if id != '' %}<a class="ibtn ibtn-y" href="https://www.youtube.com/watch?v={{ id }}" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-yt"/></svg> Assistir no YouTube</a>{% endif %}
+    <a class="ibtn" href="{{ site.data.site.social.youtube }}" target="_blank" rel="noopener">Ver o canal <span class="arrow" aria-hidden="true"></span></a>
+  </p>
+</article>
+{%- assign others = site.vlogs | sort: 'date' | reverse -%}{%- assign shown = 0 -%}
+{%- capture more -%}{%- for v in others -%}{%- if v.url != page.url and shown < 3 -%}{% include vcard.html v=v %}{%- assign shown = shown | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{% if shown > 0 %}
+<section class="iwrap" aria-labelledby="s-more"><div class="ihead"><h2 id="s-more">Mais vídeos</h2></div><div class="tgrid">{{ more }}</div></section>
+{% endif %}

@@ -1,0 +1,19 @@
+{%- assign a = include.active -%}
+<header class="hdr" id="top">
+  <a class="logo" href="/" aria-label="Através da Paisagem — início"><img src="/img/logo.png" width="488" height="256" alt="Através da Paisagem"></a>
+  <nav id="nav" class="nav" aria-label="Principal">
+    <a class="n1" href="/">Início</a>
+    <a class="n2{% if a == 'vlogs' %} on{% endif %}" href="/vlogs/"{% if a == 'vlogs' %} aria-current="page"{% endif %}>Vlogs</a>
+    <a class="n3{% if a == 'portugues' %} on{% endif %}" href="/portugues/"{% if a == 'portugues' %} aria-current="page"{% endif %}>Português</a>
+    <a class="n4{% if a == 'paisagens' %} on{% endif %}" href="/paisagens/"{% if a == 'paisagens' %} aria-current="page"{% endif %}>Paisagens</a>
+    <a class="n5{% if a == 'loja' %} on{% endif %}" href="/loja/"{% if a == 'loja' %} aria-current="page"{% endif %}>Loja</a>
+    <a class="n6{% if a == 'musica' %} on{% endif %}" href="/musica/"{% if a == 'musica' %} aria-current="page"{% endif %}>Música</a>
+    <a class="n7" href="/#diario">Diário</a>
+  </nav>
+  <div class="social">
+    {% include social.html %}
+  </div>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+    <svg viewBox="0 0 26 20" width="26" height="20" aria-hidden="true"><path d="M1 2h24M1 10h24M1 18h24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+</header>

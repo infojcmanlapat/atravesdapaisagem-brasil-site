@@ -1,0 +1,20 @@
+{%- assign h = include.base -%}
+<a class="skip" href="#main">Ir para o conteúdo</a>
+{% include sprite.html extra=true %}<div class="page">
+<header class="hdr" id="top">
+  <a class="logo" href="{{ h }}" aria-label="Através da Paisagem — início"><img src="{{ h }}img/logo.png" width="488" height="256" alt="Através da Paisagem"></a>
+  <a class="logo-hit" href="{{ h }}" aria-label="Através da Paisagem — início"></a>
+  <nav id="nav" class="nav" aria-label="Principal">
+    <a class="n1" href="{{ h }}">Início</a>
+    <a class="n2" href="{{ h }}vlogs/">Vlogs</a>
+    <a class="n3 on" href="{{ include.self }}" aria-current="page">Português</a>
+    <a class="n4" href="{{ h }}paisagens/">Paisagens</a>
+    <a class="n5" href="{{ h }}loja/">Loja</a>
+    <a class="n6" href="{{ h }}musica/">Música</a>
+    <a class="n7" href="{{ h }}#diario">Diário</a>
+  </nav>
+  <div class="social">
+    {% include social.html %}
+  </div>
+  <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="28" height="22" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>

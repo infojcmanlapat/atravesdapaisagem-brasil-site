@@ -1,0 +1,36 @@
+---
+layout: inner
+section: musica
+description: Trilhas da jornada — a música de JC Manlapat no Spotify.
+---
+{%- assign items = site.musica | sort: 'date' | reverse -%}
+<section class="iwrap" aria-labelledby="s-m">
+  <div class="ihead">
+    <h2 id="s-m">Trilhas da jornada</h2>
+    <a class="ibtn" href="{{ site.data.site.social.spotify }}" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-sp"/></svg> Ouvir no Spotify</a>
+  </div>
+  <div class="spot-artist">
+    <iframe title="JC Manlapat no Spotify" src="https://open.spotify.com/embed/artist/{{ site.data.site.spotify_artist_id }}?utm_source=generator&amp;theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0"></iframe>
+  </div>
+</section>
+<section class="iwrap" aria-labelledby="s-rel">
+  <div class="ihead"><h2 id="s-rel">Lançamentos</h2></div>
+  {% if items.size > 0 %}
+  <div class="tgrid mgrid">
+    {% for x in items %}{% capture src %}{% include src.html v=x.cover %}{% endcapture %}{% capture emb %}{% include sp-embed.html v=x.spotify %}{% endcapture %}{% assign emb = emb | strip %}
+    <article class="tcard mcard">
+      {% if x.embed and emb != '' %}<div class="mcard-embed"><iframe title="{{ x.title | escape }} no Spotify" src="{{ emb }}" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0"></iframe></div>
+      {% else %}<span class="tcard-media sq{% if src == '' %} is-empty{% endif %}">{% if src != '' %}<img src="{{ src }}" alt="Capa de {{ x.title | escape }}" loading="lazy">{% else %}<span class="noimg"><svg width="34" height="34" aria-hidden="true"><use href="#i-wave"/></svg>Capa em breve</span>{% endif %}</span>{% endif %}
+      <span class="tcard-body">
+        {% if x.kind or x.date %}<span class="tcard-k">{{ x.kind | escape }}{% if x.kind and x.date %} · {% endif %}{% if x.date %}{{ x.date | date: '%Y' }}{% endif %}</span>{% endif %}
+        <b class="tcard-t">{{ x.title | escape }}</b>
+        {% if x.description %}<span class="tcard-s">{{ x.description | escape }}</span>{% endif %}
+        {% if x.spotify and x.spotify != '' and x.spotify != '#' %}<a class="ibtn" href="{{ x.spotify | escape }}" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#i-sp"/></svg> Ouvir no Spotify</a>{% endif %}
+      </span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="inote"><svg width="28" height="28" aria-hidden="true"><use href="#i-wave"/></svg><p><b>Em breve.</b> As faixas e os lançamentos da jornada vão aparecer aqui, cada um com o seu link no Spotify.</p></div>
+  {% endif %}
+</section>

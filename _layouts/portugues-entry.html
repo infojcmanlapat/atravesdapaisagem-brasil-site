@@ -1,0 +1,17 @@
+---
+layout: null
+---
+{%- assign e = page -%}
+{%- capture desc %}{{ e.intro | default: e.excerpt | strip_html | strip_newlines | truncate: 190 }}{% endcapture -%}
+{% capture ttl %}{{ e.title }} | Diário de Estudos — Através da Paisagem Brasil{% endcapture %}{% include pt-head.html title=ttl desc=desc base='../../' rel='../' %}<body>
+{% include pt-header.html base='../../' self='../' %}{% include pt-stage.html e=e rel='../' %}</main>
+<div class="more">{% assign body = content | strip %}{% if body != '' or e.tags.size > 0 %}
+<section class="sec pt-body" aria-labelledby="s-body"><h2 id="s-body">Anotações da Lição</h2>
+{% if e.tags.size > 0 %}<p class="pt-tags">{% for t in e.tags %}<span>#{{ t | escape }}</span>{% endfor %}</p>{% endif %}
+{% if body != '' %}<div class="pt-prose">{{ content }}</div>{% endif %}
+</section>{% endif %}<section class="sec"><p class="lead"><a href="../#entradas" style="color:#fcbc02;text-decoration:underline">← Todas as entradas</a></p></section>
+{% include pt-foot.html home='../../' %}</div>
+</div>
+<script src="../portugues.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{%- comment -%} Spotify share link -> embed URL ('' if not a Spotify link) {%- endcomment -%}
+{%- assign l = include.v | default: '' | strip -%}
+{%- if l contains 'spotify.com/' -%}
+{%- assign t = l | split: '?' | first | split: 'spotify.com/' | last -%}
+{%- assign parts = t | split: '/' -%}
+{%- if parts[0] contains 'intl-' -%}{%- assign t = t | remove_first: parts[0] | remove_first: '/' -%}{%- endif -%}
+{%- assign t = t | remove_first: 'embed/' -%}
+https://open.spotify.com/embed/{{ t }}?utm_source=generator&amp;theme=0
+{%- endif -%}

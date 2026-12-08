@@ -1,0 +1,28 @@
+---
+layout: inner
+section: loja
+description: Camisetas e outros produtos de Através da Paisagem Brasil.
+---
+{%- assign items = site.loja | sort: 'order', 'last' -%}
+<section class="iwrap" aria-labelledby="s-l">
+  <div class="ihead">
+    <h2 id="s-l">Camisetas e mais</h2>
+  </div>
+  {% if items.size > 0 %}
+  <div class="tgrid">
+    {% for x in items %}{% capture src %}{% include src.html v=x.photo %}{% endcapture %}{% assign live = false %}{% if x.link and x.link != '' and x.link != '#' %}{% assign live = true %}{% endif %}
+    <article class="tcard lcard">
+      <span class="tcard-media{% if src == '' %} is-empty{% endif %}">{% if src != '' %}<img src="{{ src }}" alt="{{ x.name | escape }}" loading="lazy">{% else %}<span class="noimg"><svg width="34" height="34" aria-hidden="true"><use href="#i-cart"/></svg>Foto em breve</span>{% endif %}</span>
+      <span class="tcard-body">
+        <b class="tcard-t">{{ x.name | escape }}</b>
+        {% if x.price and x.price != '' %}<span class="lcard-price">{{ x.price | escape }}</span>{% endif %}
+        {% if x.description %}<span class="tcard-s">{{ x.description | escape | newline_to_br }}</span>{% endif %}
+        {% if live %}<a class="ibtn ibtn-y" href="{{ x.link | escape }}" target="_blank" rel="noopener">{{ x.button | default: 'Comprar' | escape }} <svg width="18" height="18" aria-hidden="true"><use href="#i-ext"/></svg></a>{% else %}<span class="soon-tag">Em breve</span>{% endif %}
+      </span>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% include empty.html section='loja' text='Camisetas e outros produtos da jornada estão a caminho. Siga no Instagram para saber quando chegarem.' url=site.data.site.social.instagram label='Seguir no Instagram' %}
+  {% endif %}
+</section>

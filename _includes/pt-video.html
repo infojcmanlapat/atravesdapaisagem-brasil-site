@@ -1,0 +1,20 @@
+{%- assign e = include.e -%}{%- assign ps = site.data.portugues.site -%}
+{%- assign vid = e.youtube_id | default: ps.featured_youtube_id | default: '' | strip -%}
+{%- capture vid %}{% include yt-id.html v=vid %}{% endcapture -%}
+{%- assign vt = e.video_title | default: ps.featured_video_title | default: 'Vídeo do canal' -%}
+{%- if vid != '' -%}
+<div class="vbox" data-yt="{{ vid | escape }}" data-title="{{ vt | escape }}">
+        <img src="https://i.ytimg.com/vi/{{ vid | escape }}/hqdefault.jpg" alt="" loading="lazy">
+        <span class="shade"></span><span class="vt">{{ vt | escape }}<small>YouTube</small></span>
+        <button class="vplay" type="button" aria-label="Reproduzir vídeo: {{ vt | escape }}"><svg aria-hidden="true" width="20" height="20"><use href="#i-play"/></svg></button>
+        <noscript><a href="https://www.youtube.com/watch?v={{ vid | escape }}" style="position:absolute;inset:0" aria-label="Assistir no YouTube"></a></noscript>
+      </div>
+{%- else -%}
+<div class="vbox is-soon" role="img" aria-label="Espaço reservado para o vídeo do YouTube — em breve">
+        <img src="{{ include.rel }}img/photo-default.jpg" alt="" loading="lazy">
+        <span class="shade"></span><span class="vt">Vídeo em breve<small>Os vídeos de estudo do JC vão aparecer aqui.</small></span>
+        <span class="vplay" aria-hidden="true"><svg aria-hidden="true" width="20" height="20"><use href="#i-play"/></svg></span>
+        <span class="vsoon">Em breve</span>
+        <span class="vbar" aria-hidden="true"><svg aria-hidden="true" width="20" height="20"><use href="#i-play"/></svg><i></i><svg aria-hidden="true" width="20" height="20"><use href="#i-yt"/></svg></span>
+      </div>
+{%- endif -%}

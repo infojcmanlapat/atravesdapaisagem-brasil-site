@@ -1,0 +1,1 @@
+{%- assign v = include.v | default: '' | strip -%}{%- assign c = v | slice: 0 -%}{%- if v == '' or v contains '//' or c == '/' -%}{{ v }}{%- else -%}/{{ v }}{%- endif -%}

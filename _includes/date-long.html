@@ -1,0 +1,1 @@
+{%- assign d = include.d -%}{%- assign mi = d | date: '%-m' | minus: 1 -%}{{ d | date: '%d' }} de {{ site.data.site.months[mi] }} de {{ d | date: '%Y' }}

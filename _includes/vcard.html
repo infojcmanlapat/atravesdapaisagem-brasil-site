@@ -1,0 +1,11 @@
+{%- assign v = include.v -%}{%- capture id %}{% include yt-id.html v=v.youtube %}{% endcapture -%}
+<article class="tcard vcard">
+  <a class="tcard-a" href="{{ v.url }}">
+    <span class="tcard-media">{% if id != '' %}<img src="https://i.ytimg.com/vi/{{ id }}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">{% endif %}<span class="tcard-play" aria-hidden="true"><svg width="22" height="22"><use href="#i-play"/></svg></span></span>
+    <span class="tcard-body">
+      {% if v.date %}<time class="tcard-k" datetime="{{ v.date | date: '%Y-%m-%d' }}">{% include date-long.html d=v.date %}</time>{% endif %}
+      <b class="tcard-t">{{ v.title | escape }}</b>
+      {% if v.description %}<span class="tcard-s">{{ v.description | strip_html | truncate: 160 | escape }}</span>{% endif %}
+    </span>
+  </a>
+</article>

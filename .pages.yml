@@ -1,0 +1,239 @@
+# Pages CMS (https://app.pagescms.org) — editor for brasil.jcmsite.com.
+# Every save is a commit to main; GitHub Pages rebuilds the site in about 1–2 minutes.
+media:
+  input: media
+  output: /media
+  categories: [image]
+  rename: safe
+  maxsize: 8MB
+
+content:
+  - name: vlogs
+    label: Vlogs
+    icon: Video01
+    type: collection
+    path: _vlogs
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      default: { sort: date, order: desc }
+    create: { label: Novo vídeo }
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: youtube
+        label: Link do YouTube (ou ID do vídeo)
+        description: "Cole o link do vídeo, por exemplo `https://youtu.be/XXXXXXXXXXX` ou `https://www.youtube.com/watch?v=XXXXXXXXXXX`. A miniatura aparece sozinha."
+        type: string
+        required: true
+      - name: description
+        label: Descrição curta
+        description: "Aparece no cartão e na página do vídeo (1–2 frases)."
+        type: text
+      - name: body
+        label: Notas do vídeo (opcional)
+        type: rich-text
+
+  - name: portugues
+    label: Português
+    icon: BubbleChat
+    type: collection
+    path: _portugues
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, unit]
+      primary: title
+      default: { sort: date, order: desc }
+    create: { label: Nova entrada }
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: category
+        label: Categoria
+        type: string
+        default: Estudos
+      - name: unit
+        label: Unidade / dia
+        description: "Ex.: Unidade 4 · Dia 5 (aparece no cartão da lista)."
+        type: string
+      - name: intro
+        label: Introdução
+        description: "Até ~190 caracteres (3 linhas no caderno)."
+        type: text
+        required: true
+      - name: expressions
+        label: Expressões principais
+        description: "Até 5. Termo até ~19 caracteres e tradução até ~30 para caber no caderno."
+        type: object
+        list:
+          max: 5
+          collapsible: { collapsed: false, summary: "{fields.pt} — {fields.gloss}" }
+        fields:
+          - name: pt
+            label: Português
+            type: string
+            required: true
+          - name: gloss
+            label: Tradução
+            type: string
+            required: true
+      - name: notes
+        label: Minhas anotações
+        description: "Nota curta (até ~120 caracteres). Vazio mostra «Anotações do JC em breve»."
+        type: text
+      - name: photo
+        label: Foto (polaroid)
+        description: "Vazio usa a foto padrão da praia."
+        type: image
+      - name: photo_alt
+        label: Descrição da foto (acessibilidade)
+        type: string
+      - name: youtube_id
+        label: Vídeo do YouTube (link ou ID)
+        type: string
+      - name: video_title
+        label: Título do vídeo
+        type: string
+      - name: read_min
+        label: Minutos de leitura (opcional)
+        description: "Vazio calcula automaticamente."
+        type: number
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: body
+        label: Texto da lição (opcional)
+        description: "Aparece na página da entrada, abaixo do caderno, em «Anotações da Lição»."
+        type: rich-text
+
+  - name: paisagens
+    label: Paisagens
+    icon: Mountain
+    type: collection
+    path: _paisagens
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, place, date]
+      primary: title
+      default: { sort: date, order: desc }
+    create: { label: Nova foto }
+    fields:
+      - name: photo
+        label: Foto
+        type: image
+        required: true
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: place
+        label: Lugar
+        description: "Ex.: Chapada Diamantina, BA"
+        type: string
+      - name: date
+        label: Data
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: caption
+        label: Legenda
+        type: text
+      - name: alt
+        label: Descrição da foto (acessibilidade, opcional)
+        type: string
+
+  - name: loja
+    label: Loja
+    icon: ShoppingCart01
+    type: collection
+    path: _loja
+    filename: "{primary}.md"
+    view:
+      fields: [name, price, order]
+      primary: name
+      default: { sort: order, order: asc }
+    create: { label: Novo produto }
+    fields:
+      - name: name
+        label: Nome do produto
+        type: string
+        required: true
+      - name: photo
+        label: Foto
+        type: image
+      - name: price
+        label: Preço (texto)
+        description: "Escreva como deve aparecer, ex.: R$ 89,90 ou ₱ 850"
+        type: string
+      - name: description
+        label: Descrição
+        type: text
+      - name: link
+        label: Link de compra
+        description: "Abre em outra aba (ex.: sua loja externa). Vazio mostra «Em breve»."
+        type: string
+      - name: button
+        label: Texto do botão (opcional)
+        description: "Padrão «Comprar»."
+        type: string
+      - name: order
+        label: Ordem (opcional)
+        description: "Números menores aparecem primeiro."
+        type: number
+
+  - name: musica
+    label: Música
+    icon: MusicNote01
+    type: collection
+    path: _musica
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, kind, date]
+      primary: title
+      default: { sort: date, order: desc }
+    create: { label: Nova faixa }
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: kind
+        label: Tipo
+        type: select
+        default: Single
+        options:
+          values: [Single, EP, Álbum, Faixa]
+      - name: date
+        label: Data de lançamento
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: cover
+        label: Capa
+        type: image
+      - name: spotify
+        label: Link do Spotify
+        description: "Cole o link de compartilhar da faixa ou do álbum, ex.: `https://open.spotify.com/track/...`"
+        type: string
+      - name: embed
+        label: Mostrar o player do Spotify
+        description: "Liga o player no lugar da capa."
+        type: boolean
+        default: false
+      - name: description
+        label: Descrição (opcional)
+        type: text

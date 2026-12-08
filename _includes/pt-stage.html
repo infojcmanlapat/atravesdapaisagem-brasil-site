@@ -1,0 +1,71 @@
+{%- assign e = include.e -%}{%- assign rel = include.rel -%}
+{%- assign entries = site.portugues | sort: 'date' | reverse -%}
+{%- assign thumbs = 'thumb-1.jpg,thumb-2.jpg,thumb-3.jpg' | split: ',' -%}
+{%- capture rec -%}{%- assign n = 0 -%}
+{%- for x in entries -%}{%- if x.url != e.url and n < 3 -%}
+{%- assign nm = x.relative_path | split: '/' | last | split: '.md' | first -%}{%- assign ti = n | modulo: 3 -%}
+<li><a href="{{ rel }}{{ nm }}/"><img src="{{ rel }}img/{{ x.thumb | default: thumbs[ti] }}" alt="" loading="lazy" width="252" height="132"><span class="rt"><h3>{{ x.title | escape }}</h3><time datetime="{{ x.date | date: '%Y-%m-%d' }}">{% include date-short.html d=x.date %}</time></span></a></li>
+{% assign n = n | plus: 1 -%}
+{%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+{%- if rec == '' -%}{%- capture rec %}<li class="recent-empty">Em breve: novas entradas.</li>{% endcapture -%}{%- endif -%}
+{%- assign guides = site.data.portugues.study_guides.guides | sort: 'order' -%}
+{%- capture gl -%}{%- for g in guides limit: 4 -%}
+{%- if g.link and g.link != '#' and g.link != '' -%}
+<li><a href="{{ g.link | escape }}" target="_blank" rel="noopener">{{ g.short | escape }}<svg width="18" height="18" aria-hidden="true" style="color:#fcbc02"><use href="#i-arrow"/></svg></a></li>
+{% else -%}
+<li><span class="g">{{ g.short | escape }}<span class="soon">em breve</span></span></li>
+{% endif -%}{%- endfor -%}{%- endcapture -%}
+{%- capture words -%}{{ e.intro }}{% for x in e.expressions %} {{ x.pt }} {{ x.gloss }}{% endfor %}{%- endcapture -%}
+{%- if e.read_min -%}{%- assign rm = e.read_min -%}{%- else -%}{%- assign rm = words | number_of_words | divided_by: 150.0 | ceil -%}{%- if rm < 1 -%}{%- assign rm = 1 -%}{%- endif -%}{%- endif -%}
+{%- if e.photo and e.photo != '' -%}
+{%- if e.photo contains '//' -%}{%- assign photo_src = e.photo -%}{%- elsif e.photo contains '/media/' -%}{%- assign photo_src = e.photo -%}{%- else -%}{%- assign p = e.photo | remove_first: '/' -%}{%- assign photo_src = rel | append: p -%}{%- endif -%}
+{%- assign alt = e.photo_alt | default: 'Foto da entrada' -%}
+{%- else -%}
+{%- assign photo_src = rel | append: 'img/photo-default.jpg' -%}{%- assign alt = e.photo_alt | default: 'Foto ilustrativa da praia de Copacabana' -%}
+{%- endif -%}
+<main id="main">
+<h1 class="sr">Português Brasileiro — Diário de Estudos</h1>
+<div class="m-hero" aria-hidden="true"><div class="m-hero-a"></div><div class="m-hero-b"></div></div>
+<p class="subline">Idioma • Cultura • Expressões • Prática</p>
+<section class="stage" aria-label="Diário de Aprendizado">
+  <article class="nb">
+    <span class="art art-ribbon" aria-hidden="true"></span>
+    <span class="art art-dtitle" aria-hidden="true"></span>
+    <h2 class="sr">Diário de Aprendizado</h2>
+    <p class="meta"><span><svg aria-hidden="true" width="20" height="20"><use href="#i-cal"/></svg><time datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include date-long.html d=e.date %}</time></span><i class="dot"></i><span><svg aria-hidden="true" width="20" height="20"><use href="#i-fold"/></svg>{{ e.category | default: 'Estudos' | escape }}</span><i class="dot"></i><span><svg aria-hidden="true" width="20" height="20"><use href="#i-clock"/></svg>{{ rm }} min de leitura</span></p>
+    <h2 class="etitle">{{ e.title | escape }}</h2>
+    <p class="intro">{{ e.intro | escape }}</p>
+    <div class="cardwrap"><span class="art art-tag-exp" aria-hidden="true"></span>
+    <section class="card card-exp" aria-labelledby="h-exp">
+      <h3 class="sr" id="h-exp">Expressões Principais</h3>
+      <ul class="exp-list">
+{% for x in e.expressions limit: 5 %}<li><svg aria-hidden="true" width="20" height="20"><use href="#i-ck"/></svg><b>{{ x.pt | escape }}</b><span>{{ x.gloss | escape }}</span></li>
+{% endfor %}      </ul>
+    </section></div>
+    <div class="cardwrap"><span class="art art-tag-notes" aria-hidden="true"></span>
+    <section class="card card-notes" aria-labelledby="h-notes">
+      <h3 class="sr" id="h-notes">Minhas Anotações</h3>
+      {% if e.notes and e.notes != '' %}<p class="note-text">{{ e.notes | escape }}</p>{% else %}<p class="note-text is-placeholder">Anotações do JC em breve.</p>{% endif %}
+    </section></div>
+    <figure class="polaroid"><div class="pol"><img src="{{ photo_src }}" alt="{{ alt | escape }}" width="478" height="422"></div></figure>
+    <span class="art art-sketch" aria-hidden="true"></span>
+  </article>
+  <aside class="side" aria-label="Barra lateral">
+    <div class="vid">
+      {% include pt-video.html e=e rel=rel %}
+    </div>
+    <section class="panel guides" aria-labelledby="h-guias">
+      <span class="art art-head-guias" aria-hidden="true"></span>
+      <h2 class="sr" id="h-guias">Guias de Estudo</h2>
+      <ul class="guide-list">
+{{ gl }}      </ul>
+    </section>
+    <section class="panel panel-recent" aria-labelledby="h-rec">
+      <span class="art art-head-rec" aria-hidden="true"></span>
+      <h2 class="sr" id="h-rec">Entradas Recentes</h2>
+      <ul class="recent-list">
+{{ rec }}      </ul>
+    </section>
+  </aside>
+</section>

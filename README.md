@@ -10,32 +10,41 @@ The form posts via [FormSubmit](https://formsubmit.co) to `brasil@jcmsite.com` (
 
 The hero waveform pill plays `assets/audio/em-bons-lencois.mp3` ("Em Bons Lençóis" — JCM Music). No autoplay; `preload="none"`.
 
-## Português (`/portugues/`)
+## How the site is built
 
-A static, data-driven study diary. **Never edit the generated HTML**; edit the JSON and rebuild:
-
-```
-python3 tools/build_portugues.py     # python 3, standard library only
-```
-
-It writes `portugues/index.html`, `portugues/<entry>/index.html`, `portugues/portugues.css` (from `tools/portugues/portugues.src.css`, `u` units become rem) and `portugues/portugues.js`. Commit the result and push; GitHub Pages serves it.
+GitHub Pages builds the site with **Jekyll** on every push to `main` (no Actions, no local build step). It takes about 1–2 minutes for a change to go live.
 
 ```
-data/portugues/entries/YYYY-MM-DD-slug.json   one file per diary entry
-data/portugues/study_guides.json              weekly study guides (PDF links)
-data/portugues/ebooks.json                    free / paid ebooks
-data/portugues/roadmap.json                   monthly units + later phases
-data/portugues/site.json                      featured YouTube video (optional)
-tools/build_portugues.py, tools/portugues/    generator + stylesheet source
-portugues/img/                                notebook / panel art
+index.html                 home page (static markup + Liquid includes for the sprite, social links and footer)
+vlogs/ paisagens/ loja/ musica/   section pages (layout `_layouts/inner.html`, styles `inner.css`, script `inner.js`)
+portugues/index.html       Português study diary (layout logic in `_includes/pt-*.html`, styles `portugues/portugues.css`)
+_vlogs/ _portugues/ _paisagens/ _loja/ _musica/   one Markdown file per entry (front matter + optional body)
+_data/site.yml             official social links (header + footer) and month names
+_data/sections.yml         section titles / subtitles / icons
+_data/portugues/*.json     study guides, ebooks, roadmap, featured video
+media/                     images uploaded from the CMS (served at /media/...)
+.pages.yml                 Pages CMS configuration
 ```
 
-**Add an entry.** Copy any file in `data/portugues/entries/`, rename it `YYYY-MM-DD-slug.json`, edit it, rebuild. Fields: `date` (YYYY-MM-DD), `title`, `category`, `unit` (shown on the list card), `intro`, `expressions` (up to 5 × `{pt, gloss}`), `notes` (JC's own note; `null` shows "Anotações do JC em breve."), `photo` (path or URL for the polaroid; `null` = placeholder beach photo), `photo_alt`, `youtube_id`, `video_title`, optional `read_min` (otherwise computed from the text). The newest date is the notebook on `/portugues/`; the next three feed "Entradas Recentes". The notebook has fixed room: intro ≤ ~190 characters (3 lines), term ≤ 19 and gloss ≤ 30 characters, notes ≤ ~120. The build fails above 5 expressions and warns on the rest.
+Empty sections show an «Em breve» state automatically. Vlog entries get their own page at `/vlogs/<file-name>/`; Português entries at `/portugues/<file-name>/`.
 
-**Add a video.** Put the 11-character YouTube ID in an entry's `youtube_id` (that entry page shows it), or in `site.json` → `featured_youtube_id` (shown on entries without their own). It loads `youtube-nocookie.com` only after a click. With no ID the slot shows an "Em breve" placeholder.
+## Content editing (Pages CMS)
 
-**Add or publish a study guide.** Edit `study_guides.json` (the first 4 by `order` appear in the sidebar). Every `link` is `"#"` (shows "Download em breve") until a **public** PDF URL exists. The source PDFs live in JC's private Drive and must not be linked as they are.
+Open https://app.pagescms.org, sign in with GitHub (account `infojcmanlapat`), and open this repository. Each save is a commit to `main`.
 
-**Add an ebook.** Edit `ebooks.json`: `kind` `free` or `paid`, `price` (`null` = "Preço a definir"; otherwise a string like `"29,90"`), `cover` (image path or `null`), `link` (`"#"` = "Em breve").
+Fields per section:
 
-`/portugues/` is `noindex,nofollow` and is not in `sitemap.xml` while the content is under review. To open it up, remove the robots meta line in `head()` of `build_portugues.py` and add the URL to the sitemap.
+- **Vlogs:** title, date, YouTube link or ID (thumbnail is automatic), short description, optional notes (Markdown).
+- **Português:** title, date, category, unit, intro (≤ ~190 chars), up to 5 expressions (term ≤ ~19, gloss ≤ ~30 chars), notes, photo, YouTube video, tags, optional lesson text (Markdown, shown under the notebook on the entry page).
+- **Paisagens:** photo, title, place, date, caption (lightbox on the page).
+- **Loja:** name, photo, price (free text), description, external buy link, optional button text and order. No cart or checkout.
+- **Música:** title, type, release date, cover, Spotify link, optional Spotify player. The Spotify artist player is always shown.
+
+`/portugues/` and the section pages are `noindex,nofollow` and are not in `sitemap.xml` while the content is under review. To open them up, remove the robots meta line in `_includes/pt-head.html` / `_layouts/inner.html` and add the URLs to the sitemap.
+
+## Local preview
+
+```
+gem install github-pages webrick
+jekyll serve
+```

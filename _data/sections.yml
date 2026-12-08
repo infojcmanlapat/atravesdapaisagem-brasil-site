@@ -1,0 +1,5 @@
+vlogs:     { title: Vlogs,     sub: A jornada em vídeo, icon: cam,  tile: tile-1 }
+portugues: { title: Português, sub: Estudos e evolução, icon: chat, tile: tile-2 }
+paisagens: { title: Paisagens, sub: Fotos e destinos,   icon: mtn,  tile: tile-3 }
+loja:      { title: Loja,      sub: Camisetas e mais,   icon: cart, tile: tile-4 }
+musica:    { title: Música,    sub: Trilhas da jornada, icon: wave, tile: tile-5 }

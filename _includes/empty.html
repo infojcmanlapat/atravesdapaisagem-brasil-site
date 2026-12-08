@@ -1,0 +1,14 @@
+{%- assign sec = site.data.sections[include.section] -%}
+<div class="isoon">
+  <div class="isoon-tile" aria-hidden="true">
+    <img src="/img/{{ sec.tile }}.jpg" width="474" height="570" alt="" loading="lazy">
+    <svg class="isoon-ic" width="34" height="34"><use href="#i-{{ sec.icon }}"/></svg>
+    <b class="isoon-tt">{{ sec.title }}</b>
+    <span class="isoon-ts">{{ sec.sub }}</span>
+  </div>
+  <div class="isoon-txt">
+    <p class="isoon-h">Em breve</p>
+    <p class="isoon-p">{{ include.text }}</p>
+    {% if include.url %}<a class="ibtn" href="{{ include.url }}" target="_blank" rel="noopener">{{ include.label }} <span class="arrow" aria-hidden="true"></span></a>{% endif %}
+  </div>
+</div>
