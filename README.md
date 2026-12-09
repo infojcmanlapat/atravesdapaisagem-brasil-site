@@ -16,9 +16,9 @@ GitHub Pages builds the site with **Jekyll** on every push to `main` (no Actions
 
 ```
 index.html                 home page (static markup + Liquid includes for the sprite, social links and footer)
-vlogs/ paisagens/ loja/ musica/   section pages (layout `_layouts/inner.html`, styles `inner.css`, script `inner.js`)
+vlogs/ paisagens/ loja/ musica/ diario/   section pages (layout `_layouts/inner.html`, styles `inner.css`, script `inner.js`)
 portugues/index.html       Português study diary (layout logic in `_includes/pt-*.html`, styles `portugues/portugues.css`)
-_vlogs/ _portugues/ _paisagens/ _loja/ _musica/   one Markdown file per entry (front matter + optional body)
+_vlogs/ _portugues/ _paisagens/ _loja/ _musica/ _diario/   one Markdown file per entry (front matter + optional body)
 _data/site.yml             official social links (header + footer) and month names
 _data/sections.yml         section titles / subtitles / icons
 _data/portugues/*.json     study guides, ebooks, roadmap, featured video
@@ -36,7 +36,8 @@ Fields per section:
 
 - **Vlogs:** title, date, YouTube link or ID (thumbnail is automatic), short description, optional notes (Markdown).
 - **Português:** title, date, category, unit, intro (≤ ~190 chars), up to 5 expressions (term ≤ ~19, gloss ≤ ~30 chars), notes, photo, YouTube video, tags, optional lesson text (Markdown, shown under the notebook on the entry page).
-- **Paisagens:** photo, title, place, date, caption (lightbox on the page).
+- **Paisagens:** one entry per location (Local, optional date and description, optional cover) with a list of photos (each with an optional caption). `/paisagens/` shows location cards; `/paisagens/<location>/` shows a justified-rows collage with a lightbox.
+- **Diário:** blog/journal posts (title, date, optional location, cover, excerpt, tags, rich-text body with inline photos). `/diario/` lists posts newest first; `/diario/<post>/` is the article with prev/next links.
 - **Loja:** name, photo, price (free text), description, external buy link, optional button text and order. No cart or checkout.
 - **Música:** title, type, release date, cover, Spotify link, optional Spotify player. The Spotify artist player is always shown.
 

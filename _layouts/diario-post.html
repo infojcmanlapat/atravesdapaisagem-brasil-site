@@ -1,0 +1,37 @@
+---
+layout: inner
+---
+{%- assign posts = site.diario | sort: 'date' | reverse -%}
+{%- assign prevp = nil -%}{%- assign nextp = nil -%}
+{%- for p in posts -%}{%- if p.url == page.url -%}
+{%- assign pi = forloop.index0 -%}
+{%- if pi > 0 -%}{%- assign ni = pi | minus: 1 -%}{%- assign nextp = posts[ni] -%}{%- endif -%}
+{%- assign oi = pi | plus: 1 -%}{%- if oi < posts.size -%}{%- assign prevp = posts[oi] -%}{%- endif -%}
+{%- endif -%}{%- endfor -%}
+{%- capture cover %}{% include src.html v=page.cover %}{% endcapture -%}{%- assign cover = cover | strip -%}
+<article class="iwrap jpost" aria-labelledby="jpost-t">
+  <p class="iback"><a href="/diario/">← Voltar para o Diário</a></p>
+  <header class="jhead">
+    <h1 class="jpost-t" id="jpost-t">{{ page.title | escape }}</h1>
+    <p class="jpost-meta">
+      {% if page.date %}<span class="vpost-d"><svg width="16" height="16" aria-hidden="true"><use href="#i-cal2"/></svg><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date-long.html d=page.date %}</time></span>{% endif %}
+      {% if page.location and page.location != '' %}<span class="dcard-loc"><svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg>{{ page.location | escape }}</span>{% endif %}
+    </p>
+    {% if page.tags.size > 0 %}<p class="jtags">{% for t in page.tags %}<span>#{{ t | escape }}</span>{% endfor %}</p>{% endif %}
+  </header>
+  {% if cover != '' %}<figure class="jcover"><img src="{{ cover | escape }}" alt="{{ page.cover_alt | default: page.title | escape }}" decoding="async"></figure>{% endif %}
+  <div class="jbody">{{ content }}</div>
+  <nav class="jnav" aria-label="Outros posts do Diário">
+    {% if prevp %}<a class="jnav-a jnav-prev" href="{{ prevp.url }}"><small>← Post anterior</small><b>{{ prevp.title | escape }}</b></a>{% else %}<span></span>{% endif %}
+    {% if nextp %}<a class="jnav-a jnav-next" href="{{ nextp.url }}"><small>Próximo post →</small><b>{{ nextp.title | escape }}</b></a>{% endif %}
+  </nav>
+  <p class="iback iback-b"><a href="/diario/">← Voltar para o Diário</a></p>
+</article>
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <div class="lb-in">
+    <figure class="lb-fig"><img class="lb-img" src="" alt=""><figcaption class="lb-cap"><span class="lb-c"></span><span class="lb-n"></span></figcaption></figure>
+    <button class="lb-x" type="button" aria-label="Fechar"><svg width="26" height="26" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <button class="lb-prev" type="button" aria-label="Foto anterior"><svg width="30" height="30" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <button class="lb-next" type="button" aria-label="Próxima foto"><svg width="30" height="30" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+</dialog>

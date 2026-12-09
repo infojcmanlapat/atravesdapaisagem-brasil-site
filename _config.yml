@@ -20,7 +20,11 @@ collections:
     output: true
     permalink: /portugues/:name/
   paisagens:
-    output: false
+    output: true
+    permalink: /paisagens/:name/
+  diario:
+    output: true
+    permalink: /diario/:name/
   loja:
     output: false
   musica:
@@ -31,6 +35,10 @@ defaults:
     values: { layout: vlog, section: vlogs }
   - scope: { path: "", type: portugues }
     values: { layout: portugues-entry, section: portugues }
+  - scope: { path: "", type: paisagens }
+    values: { layout: paisagem, section: paisagens }
+  - scope: { path: "", type: diario }
+    values: { layout: diario-post, section: diario }
 
 # Show entries even when their date is today or in the future (time zones).
 future: true

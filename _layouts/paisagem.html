@@ -1,0 +1,42 @@
+---
+layout: inner
+---
+{%- assign loc = page -%}
+{%- capture plist %}{% include loc-photos.html loc=loc %}{% endcapture -%}
+{%- assign cnt = plist | strip | split: '|' | size -%}{%- if plist == '' -%}{%- assign cnt = 0 -%}{%- endif -%}
+<article class="iwrap gpage" aria-labelledby="gpage-t">
+  <p class="iback"><a href="/paisagens/">← Voltar para Paisagens</a></p>
+  <div class="ghead">
+    <h1 class="gpage-t" id="gpage-t"><svg width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg>{{ loc.title | escape }}</h1>
+    <p class="gpage-meta">
+      {% if loc.date %}<span class="vpost-d"><svg width="16" height="16" aria-hidden="true"><use href="#i-cal2"/></svg><time datetime="{{ loc.date | date: '%Y-%m-%d' }}">{% include date-long.html d=loc.date %}</time></span>{% endif %}
+      {% if cnt > 0 %}<span class="gpage-count">{{ cnt }} {% if cnt == 1 %}foto{% else %}fotos{% endif %}</span>{% endif %}
+    </p>
+    {% if loc.description and loc.description != '' %}<p class="gpage-desc">{{ loc.description | escape | newline_to_br }}</p>{% endif %}
+  </div>
+  {% if cnt > 0 %}
+  <div class="gal" id="gal">
+    {%- assign i = 0 -%}
+    {%- for ph in loc.photos -%}{%- assign im = ph.image | default: ph | default: '' | strip -%}{%- if im != '' -%}
+    {%- capture src %}{% include src.html v=im %}{% endcapture -%}{%- assign cap = ph.caption | default: '' -%}
+    <button type="button" class="gal-i" data-lb="{{ i }}" data-src="{{ src | strip | escape }}" data-caption="{{ cap | escape }}" aria-label="Ampliar foto {{ i | plus: 1 }}{% if cap != '' %}: {{ cap | escape }}{% endif %}">
+      <img src="{{ src | strip | escape }}" alt="{{ cap | default: loc.title | escape }}" loading="lazy" decoding="async"{% if ph.w and ph.h %} width="{{ ph.w }}" height="{{ ph.h }}"{% endif %}>
+    </button>{%- assign i = i | plus: 1 -%}{%- endif -%}{%- endfor -%}
+    {%- if i == 0 -%}{%- capture src %}{% include src.html v=loc.photo %}{% endcapture -%}
+    <button type="button" class="gal-i" data-lb="0" data-src="{{ src | strip | escape }}" data-caption="{{ loc.caption | escape }}" aria-label="Ampliar foto">
+      <img src="{{ src | strip | escape }}" alt="{{ loc.caption | default: loc.title | escape }}" loading="lazy" decoding="async">
+    </button>{%- endif -%}
+  </div>
+  {% else %}
+  <div class="inote"><svg width="28" height="28" aria-hidden="true"><use href="#i-mtn"/></svg><p><b>Em breve.</b> As fotos deste local vão aparecer aqui.</p></div>
+  {% endif %}
+  <p class="iback iback-b"><a href="/paisagens/">← Voltar para Paisagens</a></p>
+</article>
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <div class="lb-in">
+    <figure class="lb-fig"><img class="lb-img" src="" alt=""><figcaption class="lb-cap"><span class="lb-k">{{ loc.title | escape }}</span><span class="lb-c"></span><span class="lb-n"></span></figcaption></figure>
+    <button class="lb-x" type="button" aria-label="Fechar"><svg width="26" height="26" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <button class="lb-prev" type="button" aria-label="Foto anterior"><svg width="30" height="30" aria-hidden="true"><use href="#i-prev"/></svg></button>
+    <button class="lb-next" type="button" aria-label="Próxima foto"><svg width="30" height="30" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+</dialog>

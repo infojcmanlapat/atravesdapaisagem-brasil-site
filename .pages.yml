@@ -1,11 +1,27 @@
 # Pages CMS (https://app.pagescms.org) — editor for brasil.jcmsite.com.
 # Every save is a commit to main; GitHub Pages rebuilds the site in about 1–2 minutes.
 media:
-  input: media
-  output: /media
-  categories: [image]
-  rename: safe
-  maxsize: 8MB
+  - name: images
+    label: Imagens
+    input: media
+    output: /media
+    categories: [image]
+    rename: safe
+    maxsize: 8MB
+  - name: paisagens
+    label: Fotos de Paisagens
+    input: media/paisagens
+    output: /media/paisagens
+    categories: [image]
+    rename: safe
+    maxsize: 8MB
+  - name: diario
+    label: Fotos do Diário
+    input: media/diario
+    output: /media/diario
+    categories: [image]
+    rename: safe
+    maxsize: 8MB
 
 content:
   - name: vlogs
@@ -127,35 +143,46 @@ content:
     icon: Mountain
     type: collection
     path: _paisagens
-    filename: "{year}-{month}-{day}-{primary}.md"
+    filename: "{primary}.md"
     view:
-      fields: [title, place, date]
+      fields: [title, date]
       primary: title
       default: { sort: date, order: desc }
-    create: { label: Nova foto }
+    create: { label: Novo local }
     fields:
-      - name: photo
-        label: Foto
-        type: image
-        required: true
       - name: title
-        label: Título
+        label: Local
+        description: "Nome do lugar, ex.: Rio de Janeiro"
         type: string
         required: true
-      - name: place
-        label: Lugar
-        description: "Ex.: Chapada Diamantina, BA"
-        type: string
       - name: date
-        label: Data
+        label: Data (opcional)
         type: date
         options: { format: yyyy-MM-dd }
-      - name: caption
-        label: Legenda
+      - name: description
+        label: Descrição curta (opcional)
+        description: "1–2 frases em português sobre o lugar."
         type: text
-      - name: alt
-        label: Descrição da foto (acessibilidade, opcional)
-        type: string
+      - name: cover
+        label: Foto de capa (opcional)
+        description: "Aparece no cartão do local em /paisagens/. Vazio usa a primeira foto da lista."
+        type: image
+        options: { media: paisagens }
+      - name: photos
+        label: Fotos
+        description: "Adicione várias fotos deste local. Cada foto pode ter uma legenda (opcional)."
+        type: object
+        list:
+          collapsible: { collapsed: false, summary: "{index}. {fields.caption}" }
+        fields:
+          - name: image
+            label: Foto
+            type: image
+            required: true
+            options: { media: paisagens }
+          - name: caption
+            label: Legenda (opcional)
+            type: string
 
   - name: loja
     label: Loja
@@ -237,3 +264,46 @@ content:
       - name: description
         label: Descrição (opcional)
         type: text
+
+  - name: diario
+    label: Diário
+    icon: BookOpen01
+    type: collection
+    path: _diario
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, location]
+      primary: title
+      default: { sort: date, order: desc }
+    create: { label: Novo post }
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: location
+        label: Local (opcional)
+        description: "Ex.: Salvador, BA"
+        type: string
+      - name: cover
+        label: Foto de capa (opcional)
+        type: image
+        options: { media: diario }
+      - name: excerpt
+        label: Resumo (opcional)
+        description: "1–2 frases para a lista do Diário. Vazio usa o começo do texto."
+        type: text
+      - name: tags
+        label: Tags (opcional)
+        type: string
+        list: true
+      - name: body
+        label: Texto do post
+        description: "Escreva o texto e insira fotos no meio do texto (botão de imagem ou digite / e escolha Image). Para legenda embaixo da foto, preencha o campo de título/legenda da imagem."
+        type: rich-text
+        options: { media: diario }

@@ -2,7 +2,7 @@
 layout: null
 ---
 {%- assign sec = site.data.sections[page.section] -%}
-{%- if page.layout == 'vlog' -%}{%- capture ttl %}{{ page.title }} | Vlogs — Através da Paisagem Brasil{% endcapture -%}
+{%- if page.layout == 'vlog' or page.layout == 'paisagem' -%}{%- capture ttl %}{{ page.title }} | {{ sec.title }} — Através da Paisagem Brasil{% endcapture -%}
 {%- else -%}{%- capture ttl %}{{ sec.title }} — {{ sec.sub }} | Através da Paisagem Brasil{% endcapture -%}{%- endif -%}
 <!doctype html>
 <html lang="pt-BR">

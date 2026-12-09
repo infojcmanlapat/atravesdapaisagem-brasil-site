@@ -1,0 +1,33 @@
+---
+layout: inner
+section: diario
+description: "Diário de bordo da jornada de JC pelo Brasil: histórias, lugares e aprendizados."
+---
+{%- assign posts = site.diario | sort: 'date' | reverse -%}
+<section class="iwrap" aria-labelledby="s-d">
+  <div class="ihead">
+    <h2 id="s-d">Histórias da jornada</h2>
+  </div>
+  {% if posts.size > 0 %}
+  <div class="dlist">
+    {% for post in posts %}{% capture cover %}{% include src.html v=post.cover %}{% endcapture %}{% assign cover = cover | strip %}{% capture ex %}{% if post.excerpt and post.excerpt != '' %}{{ post.excerpt | strip_html | strip }}{% else %}{{ post.content | strip_html | strip_newlines | truncate: 220 }}{% endif %}{% endcapture %}
+    <article class="tcard dcard">
+      <a class="dcard-a" href="{{ post.url }}">
+        <span class="dcard-media{% if cover == '' %} is-empty{% endif %}">{% if cover != '' %}<img src="{{ cover | escape }}" alt="" loading="lazy" decoding="async">{% else %}<span class="noimg"><svg width="34" height="34" aria-hidden="true"><use href="#i-book"/></svg></span>{% endif %}</span>
+        <span class="dcard-body">
+          <span class="dcard-meta">
+            {% if post.date %}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{% include date-long.html d=post.date %}</time>{% endif %}
+            {% if post.location and post.location != '' %}<span class="dcard-loc"><svg width="14" height="14" aria-hidden="true"><use href="#i-pin"/></svg>{{ post.location | escape }}</span>{% endif %}
+          </span>
+          <b class="dcard-t">{{ post.title | escape }}</b>
+          {% if ex != '' %}<span class="dcard-x">{{ ex | escape }}</span>{% endif %}
+          <span class="dcard-more">Ler mais <span class="arrow" aria-hidden="true"></span></span>
+        </span>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% include empty.html section='diario' text='As histórias da jornada pelo Brasil vão aparecer aqui.' %}
+  {% endif %}
+</section>

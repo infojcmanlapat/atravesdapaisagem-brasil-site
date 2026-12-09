@@ -1,0 +1,5 @@
+{%- comment -%} Cover of a Paisagens location: cover field, else first photo in the list, else legacy photo. {%- endcomment -%}
+{%- assign loc = include.loc -%}{%- assign c = loc.cover | default: '' | strip -%}
+{%- if c == '' -%}{%- for ph in loc.photos -%}{%- assign im = ph.image | default: ph | default: '' | strip -%}{%- if c == '' and im != '' -%}{%- assign c = im -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- if c == '' -%}{%- assign c = loc.photo | default: '' | strip -%}{%- endif -%}
+{% include src.html v=c %}

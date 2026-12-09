@@ -1,0 +1,4 @@
+{%- comment -%} Prints the photo srcs of a location separated by "|" . Legacy single photo supported. {%- endcomment -%}
+{%- assign loc = include.loc -%}{%- assign sep = "" -%}
+{%- for ph in loc.photos -%}{%- assign im = ph.image | default: ph | default: "" | strip -%}{%- if im != "" -%}{{ sep }}{% include src.html v=im %}{%- assign sep = "|" -%}{%- endif -%}{%- endfor -%}
+{%- if sep == "" -%}{%- assign lp = loc.photo | default: "" | strip -%}{%- if lp != "" -%}{% include src.html v=lp %}{%- endif -%}{%- endif -%}
