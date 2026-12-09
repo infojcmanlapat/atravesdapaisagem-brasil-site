@@ -1,0 +1,12 @@
+{%- assign sh = site.data.shop -%}
+<section class="ebs" id="ebooks" aria-labelledby="ebs-t" data-feed="{{ sh.feed_url }}" data-shop="{{ sh.shop_url }}" data-max="{{ sh.strip_max | default: 6 }}" data-heading="{{ sh.heading | escape }}">
+  <div class="ebs-in">
+    <div class="ebs-head">
+      <h2 class="ebs-t" id="ebs-t">{{ sh.heading_empty }}</h2>
+      <a class="ebs-all" href="{{ sh.shop_url }}">Ver todos os e-books <span class="ebs-arrow" aria-hidden="true"></span></a>
+    </div>
+    <p class="ebs-soon">Em breve: nossos e-books para aprender português estão a caminho.</p>
+    <ul class="ebs-row" hidden></ul>
+  </div>
+</section>
+<script src="/ebooks.js" defer><\/script>

@@ -1,0 +1,7 @@
+# E-books store (separate repo: infojcmanlapat/atravesdapaisagem-brasilshop).
+# The home page band and the "related e-book" cards read the shop's public catalog feed in the browser.
+shop_url: https://brasilshop.jcmsite.com/
+feed_url: https://brasilshop.jcmsite.com/ebooks.json
+strip_max: 6                     # how many covers the home band shows
+heading: "E-books: {n} leituras em português"   # {n} becomes the number of e-books in the catalog
+heading_empty: "E-books"

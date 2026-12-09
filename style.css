@@ -130,13 +130,16 @@ button{font:inherit;color:inherit;cursor:pointer}
   .nav a{position:absolute;top:1.625rem;padding:0;border:0;display:block;white-space:nowrap;color:#fff;font:500 1.0312rem/1 var(--sans);letter-spacing:.01em}
   .nav a.on{box-shadow:none;color:#fff}
   .nav a.on::after{content:"";position:absolute;left:50%;bottom:-0.875rem;transform:translateX(-50%);width:3.25rem;height:0.3125rem;background:var(--yellow);border-radius:0.125rem}
-  .n1{left:20.75rem}
-  .n2{left:25.8125rem}
-  .n3{left:30.75rem}
-  .n4{left:37.875rem}
-  .n5{left:45.25rem}
-  .n6{left:49.8125rem}
-  .n7{left:55.625rem}
+  /* 8 items now (E-books added): re-spaced so the row still ends before the social icons */
+  .n1{left:18.6rem}
+  .n2{left:22.84rem}
+  .n3{left:27.13rem}
+  .n4{left:34.08rem}
+  .n5{left:40.85rem}
+  .n6{left:44.41rem}
+  .n7{left:49.51rem}
+  .n8{left:54.03rem}
+  .nav .nav-new{position:absolute;left:100%;top:-0.62rem;margin:0 0 0 0.12rem;padding:0.14rem 0.28rem;font-size:0.5rem;border-radius:0.2rem}
   .social{display:block;position:absolute;left:0;top:0;width:0;height:0}
   .ic{position:absolute;top:1.4375rem;color:#fff;display:flex;align-items:center;justify-content:center}
   .ic svg{width:1.5rem;height:1.5rem;max-width:none;display:block}

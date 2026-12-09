@@ -25,6 +25,7 @@ layout: null
 <link rel="preload" href="fonts/montserrat-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/greatvibes.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ebooks.css">
 </head>
 <body>
 <a class="skip" href="#main">Ir para o conteúdo</a>
@@ -42,6 +43,7 @@ layout: null
     <a class="n5" href="loja/">Loja</a>
     <a class="n6" href="musica/">Música</a>
     <a class="n7" href="diario/">Diário</a>
+    <a class="n8" href="{{ site.data.shop.shop_url }}">E-books<span class="nav-new">Novo</span></a>
   </nav>
   <div class="social">
     {% include social.html %}
@@ -125,6 +127,8 @@ layout: null
     </li>
   </ul>
 </section>
+
+{% include ebooks-strip.html %}
 
 <section class="journey" id="diario">
   <picture class="journey-bg">

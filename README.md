@@ -49,3 +49,10 @@ Fields per section:
 gem install github-pages webrick
 jekyll serve
 ```
+
+## E-books band, menu item and related-ebook card (branch `ebooks-strip`)
+
+- **Home band** (`_includes/ebooks-strip.html`, `ebooks.js`, `ebooks.css`): sits right after the section cards. It reads the shop's catalog feed in the browser (`feed_url` in `_data/shop.yml`, default https://brasilshop.jcmsite.com/ebooks.json) and shows the heading with the real count, up to 6 covers (featured first, then by order; one row, scrolls sideways on phones) and the button «Ver todos os e-books». If the feed is empty or unreachable it stays a quiet «Em breve» band.
+- **Menu and footer:** «E-books» with a small «Novo» tag, linking to `shop_url` (header on every page including Português, footer links). Desktop nav positions were re-spaced to fit the extra item.
+- **Related e-book card:** add `ebook: <slug>` to a Português or Diário entry (Pages CMS field «E-book relacionado») to show a card for that e-book at the end of the page. Empty = no card.
+- Merge only after the shop is live at brasilshop.jcmsite.com (HTTPS on).
