@@ -248,3 +248,10 @@ a.c:hover{background:rgba(255,255,255,.09)}
 .pt-prose blockquote{border-left:3px solid var(--yellow);padding-left:14px;color:#cfe0d5}
 .pt-prose img{max-width:100%;height:auto;border-radius:6px}
 .pt-prose table{border-collapse:collapse}.pt-prose td,.pt-prose th{border:1px solid rgba(255,255,255,.2);padding:6px 10px}
+
+/* link to the e-books store (brasilshop.jcmsite.com) under the E-books heading */
+.eb-store-line{margin:-6px 0 18px}
+.eb-store{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:2px solid var(--yellow);border-radius:9px;font:700 12px/1.1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.eb-store:hover{background:rgba(252,188,2,.12)}
+.eb-arrow{display:block;width:18px;height:2.2px;background:var(--yellow);position:relative}
+.eb-arrow::after{content:"";position:absolute;right:-1px;top:50%;width:7px;height:7px;border-right:2.2px solid var(--yellow);border-top:2.2px solid var(--yellow);transform:translateY(-50%) rotate(45deg)}
