@@ -48,3 +48,4 @@
 .reb-a{font:700 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:8px 12px;border:2px solid #fcbc02;border-radius:8px}
 .reb-a:hover{background:rgba(252,188,2,.12)}
 .jbody + .reb,.reb{box-sizing:border-box}
+.ebs-row img.fit-contain,.reb-c img.fit-contain{object-fit:contain;background:#0b2a20}

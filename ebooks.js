@@ -21,7 +21,7 @@
       var row=strip.querySelector('.ebs-row');
       row.innerHTML=pick.map(function(b){
         return '<li><a href="'+esc(b.url)+'" aria-label="'+esc(b.title)+'">'+
-          (b.cover?'<img src="'+esc(b.cover)+'" width="600" height="800" alt="Capa do e-book '+esc(b.title)+'" loading="lazy" decoding="async">':'<span class="ebs-ph">'+esc(b.title)+'</span>')+
+          (b.cover?'<img class="'+(b.cover_fit==='contain'?'fit-contain':'')+'" src="'+esc(b.cover)+'" width="600" height="800" alt="Capa do e-book '+esc(b.title)+'" loading="lazy" decoding="async">':'<span class="ebs-ph">'+esc(b.title)+'</span>')+
           '<span class="ebs-n">'+esc(b.title)+'</span><span class="ebs-p'+(b.price>0?'':' soon')+'">'+esc(priceText(j,b))+'</span></a></li>';
       }).join('');
       row.hidden=false;
@@ -36,7 +36,7 @@
     feed(el.dataset.feed).then(function(j){
       var b=(j.ebooks||[]).filter(function(x){ return x.slug===el.dataset.ebook; })[0];
       if(!b) return;
-      el.innerHTML=(b.cover?'<a class="reb-c" href="'+esc(b.url)+'" tabindex="-1" aria-hidden="true"><img src="'+esc(b.cover)+'" width="600" height="800" alt="" loading="lazy" decoding="async"></a>':'')+
+      el.innerHTML=(b.cover?'<a class="reb-c" href="'+esc(b.url)+'" tabindex="-1" aria-hidden="true"><img class="'+(b.cover_fit==='contain'?'fit-contain':'')+'" src="'+esc(b.cover)+'" width="600" height="800" alt="" loading="lazy" decoding="async"></a>':'')+
         '<div class="reb-b"><span class="reb-k">E-book relacionado</span><h2 class="reb-t"><a href="'+esc(b.url)+'">'+esc(b.title)+'</a></h2>'+
         (b.short?'<p class="reb-s">'+esc(b.short)+'</p>':'')+
         '<p class="reb-f"><span class="reb-p'+(b.price>0?'':' soon')+'">'+esc(priceText(j,b))+'</span><a class="reb-a" href="'+esc(b.url)+'">Ver e-book <span aria-hidden="true">\u2192</span></a></p></div>';
