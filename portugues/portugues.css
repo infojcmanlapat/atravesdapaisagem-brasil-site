@@ -163,7 +163,8 @@ a.c:hover{background:rgba(255,255,255,.09)}
   .nav a{position:absolute;top:0.75rem;padding:0;border:0;display:block;white-space:nowrap;color:#fff;font:500 1.0188rem/1.25rem var(--sans);letter-spacing:0;text-shadow:0 1px 3px rgba(0,0,0,.25)}
   .nav a.on{box-shadow:none}
   .nav a.on::after{content:"";position:absolute;left:-0.2812rem;right:-0.2812rem;bottom:-0.6875rem;height:0.2812rem;background:var(--yellow);border-radius:0.1875rem}
-  .n1{left:29.8125rem}.n2{left:35.5rem}.n3{left:41.375rem}.n4{left:49.6875rem}.n5{left:57.9375rem}.n6{left:63.0625rem}.n7{left:69.6875rem}
+  .n1{left:29.8125rem}.n2{left:34.61rem}.n3{left:39.46rem}.n4{left:46.9rem}.n5{left:54.16rem}.n6{left:58.3rem}.n7{left:63.94rem}.n8{left:69.01rem}
+  .nav .nav-new{position:absolute;left:100%;top:-0.55rem;margin:0 0 0 0.12rem;padding:0.14rem 0.28rem;font-size:0.5rem;border-radius:0.2rem}
   .social{display:block;position:absolute;left:0;top:0;width:0;height:0}
   .ic{position:absolute;top:0.6875rem;color:#fff;display:flex;align-items:center;justify-content:center}
   .ic svg{width:1.5rem;height:1.5rem;max-width:none;display:block}

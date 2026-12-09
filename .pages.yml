@@ -133,6 +133,10 @@ content:
         label: Tags
         type: string
         list: true
+      - name: ebook
+        label: E-book relacionado (opcional)
+        description: "Escreva o **slug** de um e-book da loja (o endereço da página, por exemplo `um-dia-incrivel-em-florianopolis`) para mostrar um cartão do e-book no fim desta página. Deixe vazio para não mostrar."
+        type: string
       - name: body
         label: Texto da lição (opcional)
         description: "Aparece na página da entrada, abaixo do caderno, em «Anotações da Lição»."
@@ -302,6 +306,10 @@ content:
         label: Tags (opcional)
         type: string
         list: true
+      - name: ebook
+        label: E-book relacionado (opcional)
+        description: "Escreva o **slug** de um e-book da loja (o endereço da página, por exemplo `um-dia-incrivel-em-florianopolis`) para mostrar um cartão do e-book no fim desta página. Deixe vazio para não mostrar."
+        type: string
       - name: body
         label: Texto do post
         description: "Escreva o texto e insira fotos no meio do texto (botão de imagem ou digite / e escolha Image). Para legenda embaixo da foto, preencha o campo de título/legenda da imagem."

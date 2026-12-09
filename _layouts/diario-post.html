@@ -21,6 +21,7 @@ layout: inner
   </header>
   {% if cover != '' %}<figure class="jcover"><img src="{{ cover | escape }}" alt="{{ page.cover_alt | default: page.title | escape }}" decoding="async"></figure>{% endif %}
   <div class="jbody">{{ content }}</div>
+  {% include related-ebook.html slug=page.ebook %}
   <nav class="jnav" aria-label="Outros posts do Diário">
     {% if prevp %}<a class="jnav-a jnav-prev" href="{{ prevp.url }}"><small>← Post anterior</small><b>{{ prevp.title | escape }}</b></a>{% else %}<span></span>{% endif %}
     {% if nextp %}<a class="jnav-a jnav-next" href="{{ nextp.url }}"><small>Próximo post →</small><b>{{ nextp.title | escape }}</b></a>{% endif %}
