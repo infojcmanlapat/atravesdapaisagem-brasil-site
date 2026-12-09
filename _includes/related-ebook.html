@@ -2,5 +2,5 @@
 {%- assign slug = include.slug | strip -%}
 {%- if slug != '' and slug != nil -%}
 <aside class="reb" data-ebook="{{ slug | escape }}" data-feed="{{ site.data.shop.feed_url }}" data-shop="{{ site.data.shop.shop_url }}" aria-label="E-book relacionado" hidden></aside>
-<script src="/ebooks.js" defer><\/script>
+<script src="/ebooks.js" defer></script>
 {%- endif -%}
