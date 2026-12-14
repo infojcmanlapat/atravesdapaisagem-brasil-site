@@ -1,17 +1,59 @@
 ---
 layout: inner
 section: musica
-description: Trilhas da jornada — a música de JC Manlapat no Spotify.
+description: Trilhas da jornada — ouça a música de JC Manlapat aqui.
 ---
 {%- assign items = site.musica | sort: 'date' | reverse -%}
+<link rel="stylesheet" href="/player.css">
+{%- assign tracks = site.data.playlist.tracks -%}
 <section class="iwrap" aria-labelledby="s-m">
   <div class="ihead">
     <h2 id="s-m">Trilhas da jornada</h2>
-    <a class="ibtn" href="{{ site.data.site.social.spotify }}" target="_blank" rel="noopener"><svg width="22" height="22" aria-hidden="true"><use href="#i-sp"/></svg> Ouvir no Spotify</a>
   </div>
-  <div class="spot-artist">
-    <iframe title="JC Manlapat no Spotify" src="https://open.spotify.com/embed/artist/{{ site.data.site.spotify_artist_id }}?utm_source=generator&amp;theme=0" width="100%" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0"></iframe>
+  {% if tracks.size > 0 %}{% assign t0 = tracks.first %}
+  <div class="mp" id="mp" role="region" aria-label="Player de música">
+    <audio class="mp-audio" preload="metadata" playsinline src="{{ t0.file | escape }}"></audio>
+    <div class="mp-main">
+      <div class="mp-now" aria-live="polite">
+        <span class="mp-num">Faixa <span class="mp-idx">1</span> de {{ tracks.size }}</span>
+        <b class="mp-title">{{ t0.title | escape }}</b>
+        <span class="mp-artist">{{ t0.artist | escape }}</span>
+      </div>
+      <div class="mp-seek">
+        <span class="mp-cur" aria-hidden="true">0:00</span>
+        <input class="mp-range mp-pos" type="range" min="0" max="0" step="0.1" value="0" aria-label="Posição" aria-valuetext="0:00">
+        <span class="mp-dur" aria-hidden="true">{{ t0.duration | default: '0:00' }}</span>
+      </div>
+      <div class="mp-ctrls">
+        <button type="button" class="mp-btn mp-prev" aria-label="Faixa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2.2v14H6zM20 5.6v12.8L9.4 12z"/></svg></button>
+        <button type="button" class="mp-play" aria-label="Tocar"><svg class="mp-i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6L19 12z"/></svg><svg class="mp-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 5h3.8v14H6.5zM13.7 5h3.8v14h-3.8z"/></svg></button>
+        <button type="button" class="mp-btn mp-next" aria-label="Próxima faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.8 5H18v14h-2.2zM4 5.6v12.8L14.6 12z"/></svg></button>
+        <div class="mp-vol">
+          <button type="button" class="mp-btn mp-mute" aria-label="Silenciar" aria-pressed="false"><svg class="mp-i-vol" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.2h4L12 5v14l-5-4.2H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a7.8 7.8 0 0 1 0 11"/></svg><svg class="mp-i-muted" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.2h4L12 5v14l-5-4.2H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+          <input class="mp-range mp-volr" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+        </div>
+      </div>
+    </div>
+    <ol class="mp-list" aria-label="Lista de faixas">
+      {% for t in tracks %}
+      <li><button type="button" class="mp-item{% if forloop.first %} is-active{% endif %}" data-i="{{ forloop.index0 }}" data-src="{{ t.file | escape }}" data-title="{{ t.title | escape }}" data-artist="{{ t.artist | escape }}"{% if forloop.first %} aria-current="true"{% endif %}>
+        <span class="mp-item-n" aria-hidden="true">{{ forloop.index }}</span>
+        <span class="mp-item-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="mp-item-t"><b>{{ t.title | escape }}</b><span>{{ t.artist | escape }}</span></span>
+        <span class="mp-item-d">{{ t.duration }}</span>
+      </button></li>
+      {% endfor %}
+    </ol>
   </div>
+  <noscript>
+    <style>.mp{display:none}</style>
+    <ol class="mp-ns">
+      {% for t in tracks %}<li><b>{{ t.title | escape }}</b> — {{ t.artist | escape }}<audio controls preload="none" src="{{ t.file | escape }}"></audio></li>{% endfor %}
+    </ol>
+  </noscript>
+  <p class="mp-alt"><a href="{{ site.data.site.social.spotify }}" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-sp"/></svg> Também no Spotify</a></p>
+  <script src="/player.js" defer></script>
+  {% endif %}
 </section>
 <section class="iwrap" aria-labelledby="s-rel">
   <div class="ihead"><h2 id="s-rel">Lançamentos</h2></div>

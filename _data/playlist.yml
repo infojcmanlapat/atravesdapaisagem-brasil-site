@@ -1,0 +1,19 @@
+# Playlist da página Música (/musica/). Para trocar o nome de uma faixa, edite "title".
+# "duration" (m:ss) foi medida com ffprobe; o player também a lê do próprio arquivo.
+tracks:
+  - title: "Em Bons Lençóis"
+    artist: "JCM Music"
+    file: /assets/audio/em-bons-lencois.mp3
+    duration: "3:26"
+  - title: "Faixa 2"      # título provisório — aguardando o nome da música
+    artist: "JCM Music"
+    file: /media/music/track-2.mp3
+    duration: "2:52"
+  - title: "Faixa 3"      # título provisório — aguardando o nome da música
+    artist: "JCM Music"
+    file: /media/music/track-3.mp3
+    duration: "2:20"
+  - title: "Faixa 4"      # título provisório — aguardando o nome da música
+    artist: "JCM Music"
+    file: /media/music/track-4.mp3
+    duration: "2:38"
