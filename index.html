@@ -68,15 +68,20 @@ layout: null
     <img src="img/jornada-btn.png" width="940" height="148" alt="Minha Jornada no Brasil">
   </a>
   <p class="cats">Vlogs <i>•</i> Estudos <i>•</i> Paisagens <i>•</i> Merch <i>•</i> Música</p>
-  <button type="button" class="wave" id="wave-player" aria-label="Ouvir Em Bons Lençóis, de JCM Music" title="Em Bons Lençóis — JCM Music" aria-pressed="false">
-    <span class="wave-art">
-      <img src="img/waveform.png" width="748" height="188" alt="">
-      <span class="play-face" aria-hidden="true"></span>
-    </span>
-  </button>
-  <audio id="hero-audio" preload="none" playsinline>
-    <source src="assets/audio/em-bons-lencois.mp3" type="audio/mpeg">
-  </audio>
+  {%- assign hero_tracks = site.data.playlist.tracks -%}{%- assign ht0 = hero_tracks.first %}
+  <div class="wave-wrap" id="wave-wrap">
+    <button type="button" class="wave" id="wave-player" aria-label="Ouvir {{ ht0.title | escape }}, de {{ ht0.artist | escape }}" title="{{ ht0.title | escape }} — {{ ht0.artist | escape }}" aria-pressed="false">
+      <span class="wave-art">
+        <img src="img/waveform.png" width="748" height="188" alt="">
+        <span class="play-face" aria-hidden="true"></span>
+      </span>
+    </button>
+    <button type="button" class="wave-skip wave-prev" aria-label="Faixa anterior" title="Faixa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 5h2.2v14H6zM20 5.6v12.8L9.4 12z"/></svg></button>
+    <button type="button" class="wave-skip wave-next" aria-label="Próxima faixa" title="Próxima faixa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.8 5H18v14h-2.2zM4 5.6v12.8L14.6 12z"/></svg></button>
+    <p class="wave-now" aria-live="polite"><span class="wave-now-n">1</span> · <span class="wave-now-t">{{ ht0.title | escape }}</span></p>
+  </div>
+  <script type="application/json" id="hero-playlist">{{ hero_tracks | jsonify }}</script>
+  <audio id="hero-audio" preload="none" playsinline src="{{ ht0.file | escape }}"></audio>
 </section>
 
 <section class="tiles" aria-label="Seções">

@@ -15,31 +15,54 @@
     });
   }
 
+  /* Home hero player: same playlist (_data/playlist.yml) and same rules as the Música player (player.js):
+     next wraps to track 1; prev restarts if >3 s in; auto-advance on end; after the last track, stop at track 1. */
   var pill=d.getElementById('wave-player');
   var audio=d.getElementById('hero-audio');
-  if(pill && audio){
-    var source=audio.querySelector('source');
-    var src=(source && source.getAttribute('src')) || audio.getAttribute('src') || '';
-    if(src){
-      var playingLabel='Pausar Em Bons Lençóis, de JCM Music';
-      var pausedLabel='Ouvir Em Bons Lençóis, de JCM Music';
-      function setState(on){
-        pill.classList.toggle('is-playing', on);
-        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
-        pill.setAttribute('aria-label', on ? playingLabel : pausedLabel);
-      }
-      pill.addEventListener('click', function(){
-        if(audio.paused){
-          var play=audio.play();
-          if(play && play.catch) play.catch(function(){ setState(false); });
-        } else {
-          audio.pause();
-        }
-      });
-      audio.addEventListener('play', function(){ setState(true); });
-      audio.addEventListener('pause', function(){ setState(false); });
-      audio.addEventListener('ended', function(){ setState(false); audio.currentTime=0; });
+  var wrap=d.getElementById('wave-wrap');
+  var tracks=[];
+  try{ tracks=JSON.parse((d.getElementById('hero-playlist')||{}).textContent||'[]')||[]; }catch(e){ tracks=[]; }
+  tracks=tracks.filter(function(t){ return t && t.file; });
+  if(pill && audio && wrap && tracks.length){
+    var prevBtn=wrap.querySelector('.wave-prev'), nextBtn=wrap.querySelector('.wave-next');
+    var nEl=wrap.querySelector('.wave-now-n'), tEl=wrap.querySelector('.wave-now-t');
+    var index=0;
+    function label(on){
+      var t=tracks[index];
+      return (on ? 'Pausar ' : 'Ouvir ')+t.title+', de '+(t.artist||'JCM Music');
     }
+    function setState(on){
+      pill.classList.toggle('is-playing', on);
+      pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+      pill.setAttribute('aria-label', label(on));
+    }
+    function play(){
+      var p=audio.play();
+      if(p && p.catch) p.catch(function(){ setState(false); });
+    }
+    function load(i, autoplay){
+      index=(i+tracks.length)%tracks.length;
+      var t=tracks[index];
+      if(audio.getAttribute('src')!==t.file){ audio.src=t.file; audio.load(); }
+      pill.setAttribute('title', t.title+' — '+(t.artist||'JCM Music'));
+      if(nEl) nEl.textContent=index+1;
+      if(tEl) tEl.textContent=t.title;
+      if(autoplay) play(); else setState(false);
+    }
+    pill.addEventListener('click', function(){ audio.paused ? play() : audio.pause(); });
+    if(prevBtn) prevBtn.addEventListener('click', function(){
+      if(audio.currentTime>3) audio.currentTime=0;
+      else load(index-1, !audio.paused);
+    });
+    if(nextBtn) nextBtn.addEventListener('click', function(){ load(index+1, !audio.paused); });
+    audio.addEventListener('play', function(){ setState(true); });
+    audio.addEventListener('pause', function(){ setState(false); });
+    audio.addEventListener('ended', function(){
+      if(index<tracks.length-1) load(index+1, true);
+      else load(0, false);  // end of playlist: stop, ready at track 1
+    });
+    if(tracks.length<2){ if(prevBtn) prevBtn.hidden=true; if(nextBtn) nextBtn.hidden=true; }
+    load(0, false);
   }
 
   var form=d.getElementById('news-form');
