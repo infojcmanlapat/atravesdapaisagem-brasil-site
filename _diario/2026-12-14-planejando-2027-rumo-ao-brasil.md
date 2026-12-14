@@ -2,22 +2,22 @@
 title: "Planejando 2027: Rumo ao Brasil!"
 date: '2026-12-14'
 location: Filipinas
-cover: /media/diario/2026-12-14-planejando-2027-2.jpg
+cover: /media/diario/2026-12-14-planejando-2027-2-logo.jpg
 cover_alt: "Selfie da família de três no corredor de um supermercado"
 excerpt: "Hoje o dia foi bem agitado aqui nas Filipinas."
 tags: []
 ---
 Hoje o dia foi bem agitado aqui nas Filipinas. Com a chegada do Natal, tudo fica mais corrido e cheio de movimento, mas mesmo no meio dessa loucura de fim de ano, tiramos um tempo para começar algo muito especial: planejar nossa visita ao Brasil em 2027.
 
-![Passarela com uma árvore de Natal iluminada à noite](/media/diario/2026-12-14-planejando-2027-1.jpg)
+![Passarela com uma árvore de Natal iluminada à noite](/media/diario/2026-12-14-planejando-2027-1-logo.jpg)
 
 Pode parecer cedo demais para pensar em 2027, mas eu sempre acho que organizar as coisas com antecedência traz muitas vantagens. Quando a gente resolve tudo com calma, a viagem fica muito mais tranquila. O maior desafio agora é escolher a cidade ideal para a nossa família de três pessoas. Estamos entre quatro lugares bem diferentes: Rio de Janeiro, São Paulo, Curitiba e Florianópolis. Cada cidade tem seu próprio ritmo, e queremos pensar bem no que funciona melhor para nós três.
 
-![Selfie da família de três no corredor de um supermercado](/media/diario/2026-12-14-planejando-2027-2.jpg)
+![Selfie da família de três no corredor de um supermercado](/media/diario/2026-12-14-planejando-2027-2-logo.jpg)
 
 Enquanto decidimos o destino, já começamos a correr atrás dos nossos números de CPF. Sabemos que ter o CPF em mãos vai facilitar muito a nossa locomoção e o dia a dia pelas cidades do Brasil. É só o começo, mas já dá uma sensação boa ver esse plano saindo do papel!
 
-![Criança sentada num carrinho de compras ao lado de uma árvore de Natal decorada](/media/diario/2026-12-14-planejando-2027-3.jpg)
+![Criança sentada num carrinho de compras ao lado de uma árvore de Natal decorada](/media/diario/2026-12-14-planejando-2027-3-logo.jpg)
 
 ---
 
